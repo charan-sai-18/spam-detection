@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam & Phishing Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🛡️ AI Spam & Phishing Detection System</h1>
+
+    <div class="card">
+        <h2>📩 SMS Spam Detector</h2>
+
+        <form method="POST">
+            <textarea name="sms" placeholder="Enter SMS message..."></textarea>
+            <button type="submit">Detect Spam</button>
+        </form>
+
+        {% if spam_result %}
+        <div class="result">
+            <p><b>Message:</b> {{ spam_result.text }}</p>
+            <p><b>Result:</b> {{ spam_result.label }}</p>
+            <p><b>Confidence:</b> {{ spam_result.prob }}%</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>🔗 Phishing URL Detector</h2>
+
+        <form method="POST">
+            <input type="text" name="url" placeholder="Enter URL or email link...">
+            <button type="submit">Check URL</button>
+        </form>
+
+        {% if phishing_result %}
+        <div class="result">
+            <p><b>URL:</b> {{ phishing_result.url }}</p>
+            <p><b>Result:</b> {{ phishing_result.label }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
